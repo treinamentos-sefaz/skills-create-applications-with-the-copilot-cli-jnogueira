@@ -1,4 +1,4 @@
-const { add, subtract, multiply, divide, calculate } = require('../calculator');
+const { add, subtract, multiply, divide, modulo, power, squareRoot, calculate } = require('../calculator');
 
 describe('addition', () => {
   test('2 + 3 = 5', () => expect(add(2, 3)).toBe(5));
@@ -37,6 +37,52 @@ describe('division', () => {
   });
   test('zero dividido por zero lança erro', () => {
     expect(() => divide(0, 0)).toThrow('Divisão por zero');
+  });
+});
+
+describe('modulo', () => {
+  test('5 % 2 = 1', () => expect(modulo(5, 2)).toBe(1));
+  test('divisão exata retorna 0', () => expect(modulo(10, 5)).toBe(0));
+  test('dividendo menor que divisor', () => expect(modulo(2, 5)).toBe(2));
+  test('dividendo negativo', () => expect(modulo(-5, 2)).toBe(-1));
+  test('divisor negativo', () => expect(modulo(5, -2)).toBe(1));
+  test('decimais', () => expect(modulo(5.5, 2)).toBeCloseTo(1.5));
+  test('zero módulo número', () => expect(modulo(0, 3)).toBe(0));
+  test('módulo por zero lança erro', () => {
+    expect(() => modulo(5, 0)).toThrow('Módulo por zero não é permitido.');
+  });
+});
+
+describe('power', () => {
+  test('2 ^ 3 = 8', () => expect(power(2, 3)).toBe(8));
+  test('expoente zero', () => expect(power(5, 0)).toBe(1));
+  test('expoente um', () => expect(power(7, 1)).toBe(7));
+  test('base zero', () => expect(power(0, 5)).toBe(0));
+  test('zero elevado a zero', () => expect(power(0, 0)).toBe(1));
+  test('expoente negativo', () => expect(power(2, -2)).toBe(0.25));
+  test('base negativa com expoente par', () => expect(power(-2, 2)).toBe(4));
+  test('base negativa com expoente ímpar', () => expect(power(-2, 3)).toBe(-8));
+  test('expoente fracionário (raiz)', () => expect(power(9, 0.5)).toBe(3));
+  test('base negativa com expoente fracionário resulta em NaN', () => {
+    expect(power(-8, 0.5)).toBeNaN();
+  });
+  test('resultado muito grande', () => expect(power(10, 1000)).toBe(Infinity));
+});
+
+describe('square root', () => {
+  test('√16 = 4', () => expect(squareRoot(16)).toBe(4));
+  test('√0 = 0', () => expect(squareRoot(0)).toBe(0));
+  test('√1 = 1', () => expect(squareRoot(1)).toBe(1));
+  test('número não quadrado perfeito', () => expect(squareRoot(2)).toBeCloseTo(1.41421356));
+  test('decimais', () => expect(squareRoot(0.25)).toBe(0.5));
+  test('número grande', () => expect(squareRoot(1e20)).toBe(1e10));
+  test('número negativo lança erro', () => {
+    expect(() => squareRoot(-1)).toThrow(
+      'Não é possível calcular a raiz quadrada de um número negativo.'
+    );
+  });
+  test('negativo decimal lança erro', () => {
+    expect(() => squareRoot(-0.0001)).toThrow('raiz quadrada de um número negativo');
   });
 });
 
